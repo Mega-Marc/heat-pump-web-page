@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<head>
+<title>BroFrigo Heat Pump</title>
+<meta name="author" content="marc.bouchard604@gmail.com"/>
+<meta name="copyright" content="Marc Bouchard"/>
+</head>
+
+<body bgcolor="#000000" oncontextmenu="return false;">
+
+<style>.camDiv {position:absolute; top:15%; width:100%; height:70%;  }</style>
+<style>.camXconnect {position:absolute; z-index:+3; top:10%; left:25%; width:50%; height:1.6rem; padding:0; text-align:center; font:1.4vw arial; color:#AA4400; background-color: #012030; border-style:none; border-radius: 4px;}</style>
+<style>	@font-face { font-family:'sevenSeg'; src:url('system/DSEG7ModernBoldItalic.ttf')format('truetype'); }</style>
+<style>html, body {
+					width:  100%;
+					height: 100%;
+					margin: 0;
+				}</style>
+
+
+<div id="allDiv" class="camDiv">
+	<input type="text" class="camXconnect" style="top:2%; left:30%; width:40%; height:4vw; font:3vw arial ;background-color: transparent;" readonly value="BroFrigo Heat Pump Control" ></input>
+	
+	<div id="topDiv" class="camXconnect" style="left:4%; top:12%; width:92%; height:24%; opacity:90%; border-radius:4px; background-color:rgb(20, 55, 126);">
+			<input type="text" id="setPowerLabel" class="camXconnect" style="top:20%; left:5.8%; width:10%; color:rgb(40, 164, 206); background-color: transparent;" readonly value="Set Power"></input>
+			<select type="text" id="setPower" class="camXconnect" style="top:46%; left:5.8%; width:10%; height:24%;"required minlength="3" maxlength="6"  value="Heat" ></select>
+
+			<input type="text" id="setModeLabel" class="camXconnect" style="top:20%; left:21.5%; width:10%; color:rgb(40, 164, 206); background-color: transparent;" readonly value="Set Mode"></input>
+			<select type="text" id="setMode" class="camXconnect" style="top:46%; left:21.5%; width:10%; height:24%;"required minlength="3" maxlength="6"  value="Heat" ></select>
+			
+			<input type="text" id="setRoomTemplabel"  class="camXconnect" style="top:20%; left:35.2%; width:15%; color:rgb(40, 164, 206);  background-color: transparent;" readonly value="Set Room Temp &#8451;"></input>
+			<select type="text" id="setRoomTemp" class="camXconnect" style="top:46%; left:37.2%; width:10%; height:24%;"required minlength="3" maxlength="5"  value="21" ></select>
+			
+			<input  id="setFanSpeedLabel" type="text"  class="camXconnect" style="top:20%; left:53%; width:10%; color:rgb(40, 164, 206); background-color: transparent;" readonly value="Set Fan Speed"></input>
+			<select id="setFanSpeed" class="camXconnect" style="top:46%; left:52.9%; width:10%;  padding-left: 5px; height:24%;" value="800"></select>
+			
+			<input  id="setVvaneLabel" type="text"  class="camXconnect" style="top:20%; left:66%; width:15%; color:rgb(40, 164, 206); background-color: transparent;" readonly value="Set Vertical Vane"></input>
+			<select id="setVvane" class="camXconnect" style="top:46%; left:68.6%; width:10%;  padding-left: 5px; height:24%;"></select>
+			
+			<input id="setHvaneLable" type="text"  class="camXconnect" style="top:20%; left:82%; width:15%; color:rgb(40, 164, 206); background-color: transparent;" readonly value="Set Horizontal Vane"></input>
+			<select id="setHvane" type="text"  class="camXconnect" style="top:46%; left:84.3%; width:10%; height:24%;"></select>
+		</div>
+
+	<div id="bottomLeftdiv" class="camXconnect" style="left:4%; top:40%; width:20%; height:52%; background-color:rgb(20, 101, 126);">
+		<div  style="position:absolute; z-index:+4; top:40%; left:-8%; rotate: 270deg; font:2vw arial;">INSIDE</div>
+
+		<div id="div1" class="camXconnect" style="left:0%; top:0%; width:100%; height:44%; opacity:90%; border-radius:4px; background-color:rgba(20, 101, 126, 0.686);">
+			<input  id="insideTempLbl" type="text" class="camXconnect" style="top:10%; left:0%; width:100%; color:rgb(40, 164, 206); background-color: transparent;z-index:+4;" readonly value="Ambient Temp &#8451;"></input>
+			<input id="insideTemp" type="text"  class="camXconnect" style="top:30%; left:10%; width:80%; height:70%; font:5vw SevenSeg; color:#AA4400; background-color: rgba(20, 101, 126, 0.686); caret-color:transparent;" value="00";></input>
+		</div>
+		<div id="div5" class="camXconnect" style="left:0%; top:50%; width:100%; height:44%;  opacity:90%; border-radius:4px; background-color:rgba(20, 101, 126, 0.686);">
+			<input  id="insideCoilTempLbl" type="text" class="camXconnect" style="top:10%; left:10%; width:80%; color:rgb(40, 164, 206); background-color: transparent;z-index:+4;" readonly value="Coil Temp &#8451;"></input>
+			<input id="insideCoilTemp" type="text"  class="camXconnect" style="top:30%; left:10%; width:80%; height:70%; font:5vw SevenSeg; color:#AA4400; background-color: rgba(20, 101, 126, 0.686); caret-color:transparent;" value="00";></input>
+		</div>
+	</div>
+
+	<div id="bottomLeftdiv" class="camXconnect" style="left:28%; top:40%; width:68%; height:52%; background-color:rgb(20, 101, 126);">
+
+		<div  style="position:absolute; z-index:+5; left:-4%; top:40%;  rotate: 270deg; font:2vw arial; color:#44AA00;">OUTSIDE</div>
+			
+		<div id="div2" class="camXconnect" style="left:0%; top:0%; width:33%; height:50%;  opacity:90%; border-radius:4px; background-color:rgba(20, 101, 126, 0.686);">
+			<input  id="outsideTempLbl" type="text" class="camXconnect" style="top:10%; left:0%; width:100%; color:rgb(40, 164, 206); background-color: transparent;z-index:+4;" readonly value="Ambient Temp &#8451;"></input>
+			<input id="outsideTemp" type="text"  class="camXconnect" style="top:30%; left:10%; width:80%; height:60%; font:5vw SevenSeg; color:#44AA00; background-color: rgba(20, 101, 126, 0.686); caret-color:transparent;" value="00";></input>
+		
+		</div>
+		<div id="div3" class="camXconnect" style="left:33%; top:0%; width:33%; height:50%;  opacity:90%; border-radius:4px; background-color:rgb(20, 101, 126);">
+			<input  id="compressorOutTempLbl" type="text" class="camXconnect" style="top:10%; left:10%; width:80%; color:rgb(40, 164, 206); background-color: transparent;z-index:+4;" readonly value="Compressor Out Temp &#8451;"></input>
+			<input id="compressorOutTemp" type="text"  class="camXconnect" style="top:30%; left:10%; width:80%; height:60%; font:5vw SevenSeg; color:#44AA00; background-color: rgba(20, 101, 126, 0.686); caret-color:transparent;" value="00";></input>
+			
+		</div>
+		<div id="div4" class="camXconnect" style="left:66%; top:0%; width:33%; height:50%;  opacity:90%; border-radius:4px; background-color:rgb(20, 101, 126);">
+			<input  id="outsideCoil1TempLbl" type="text" class="camXconnect" style="top:10%; left:0%; width:100%; color:rgb(40, 164, 206); background-color: transparent;z-index:+4;" readonly value="Coil In Temp &#8451;"></input>
+			<input id="outsideCoil1Temp" type="text"  class="camXconnect" style="top:30%; left:10%; width:80%; height:60%; font:5vw SevenSeg; color:#44AA00; background-color: rgba(20, 101, 126, 0.686); caret-color:transparent;" value="00";></input>
+		</div>
+		<div id="div6" class="camXconnect" style="left:0%; top:50%; width:33%; height:50%; opacity:90%; border-radius:4px; background-color:rgb(20, 101, 126);">
+			<input  id="outsideFanRPMlbl" type="text" class="camXconnect" style="top:10%; left:10%; width:80%; color:rgb(40, 164, 206); background-color: transparent;z-index:+4;" readonly value="Fan RPM"></input>
+			<input id="outsideFanRPM" type="text"  class="camXconnect" style="top:30%; left:10%; width:80%; height:60%; font:5vw SevenSeg; color:rgb(51, 180, 255); background-color: rgba(20, 101, 126, 0.686); caret-color:transparent;" value="00";></input>
+		</div>
+		<div id="div7" class="camXconnect" style="left:33%; top:50%; width:33%; height:50%; opacity:90%; border-radius:4px; background-color:rgb(20, 101, 126);">
+			<input  id="outsideCompressorRPMlbl" type="text" class="camXconnect" style="top:10%; left:10%; width:80%; color:rgb(40, 164, 206); background-color: transparent;z-index:+4;" readonly value="Compressor RPM"></input>
+			<input id="outsideCompressorRPM" type="text"  class="camXconnect" style="top:30%; left:10%; width:80%; height:60%; font:5vw SevenSeg; color:rgb(51, 180, 255); background-color: rgba(20, 101, 126, 0.686); caret-color:transparent;" value="00";></input>
+		</div>
+		<div id="div8" class="camXconnect" style="left:66%; top:50%; width:33%; height:50%;  opacity:90%; border-radius:4px; border-style:none; background-color:rgb(20, 101, 126); ">
+			<button id="simulateBtn" class="camXconnect" style="top:30%; left:20%; width:60%; height:40%; border-style:none; border-width:4px; border-color:red; color:#44AA00;">Simulate OFF</button>
+			
+		</div>
+	</div>
+	<canvas id="roomTempChart" width="1000" height="500" aria-label="Room Temperature" class="camDiv" style="display:none;  top:0%; z-index:+4; background-color:rgb(255, 150, 51); overflow-x:auto; overflow-y:hidden;" role="img"></canvas>
+	<canvas id="insideCoilTempChart" width="1000" height="500" aria-label="Room Temperature" class="camDiv" style="display:none;  top:0%; z-index:+4; background-color:rgb(255, 150, 51); overflow-x:auto; overflow-y:hidden;" role="img"></canvas>
+	<canvas id="outsideTempChart" width="1000" height="500" aria-label="Room Temperature" class="camDiv" style="display:none;  top:0%; z-index:+4; background-color:rgb(51, 255, 187); overflow-x:auto; overflow-y:hidden;" role="img"></canvas>
+	<canvas id="outsideCoil1TempChart" width="1000" height="500" aria-label="Room Temperature" class="camDiv" style="display:none;  top:0%; z-index:+4; background-color:rgb(51, 255, 187); overflow-x:auto; overflow-y:hidden;" role="img"></canvas>
+	
+	<canvas id="outsideFanRPMChart" width="1000" height="500" aria-label="Fan RPM" class="camDiv" style="display:none; top:0%; z-index:+4; background-color:rgb(51, 180, 255);" role="img"></canvas>
+	<canvas id="compressorRPMChart" width="1000" height="500" aria-label="Compressor RPM" class="camDiv" style="display:none; top:0%; z-index:+4; background-color:rgb(51, 180, 255);" role="img"></canvas>
+	<canvas id="compressorOutTempChart" width="1000" height="500" aria-label="Room Temperature" class="camDiv" style="display:none;  top:0%; z-index:+4; background-color:rgb(51, 255, 187); overflow-x:auto; overflow-y:hidden;" role="img"></canvas>
+	
+
+	
+</div>
+
+<script src="system/chart.js"></script>
+
+<script>
+
+// resize canvas
+document.getElementById('roomTempChart').width = window.innerWidth;
+document.getElementById('insideCoilTempChart').width = window.innerWidth;
+document.getElementById('outsideTempChart').width = window.innerWidth;
+
+document.getElementById('outsideCoil1TempChart').width = window.innerWidth;
+document.getElementById('compressorOutTempChart').width = window.innerWidth;
+document.getElementById('outsideFanRPMChart').width = window.innerWidth;
+document.getElementById('compressorRPMChart').width = window.innerWidth;
+
+
+ 
+
+// populate Power drop down selection
+var powerIndex= ["OFF","ON"];
+let selectTag = document.getElementById('setPower');
+powerIndex.map( (lang, i) => {
+    let opt = document.createElement("option");
+    opt.value = i; // the index
+    opt.innerHTML = lang;
+    selectTag.append(opt);
+	});
+selectTag.selectedIndex = 1;
+
+// populate System Mode drop down selection
+var modeIndex= ["Off","Heat", "Cool", "Fan", "Dry", "Auto"];
+selectTag = document.getElementById('setMode');
+modeIndex.map( (lang, i) => {
+    let opt = document.createElement("option");
+    opt.value = i; // the index
+    opt.innerHTML = lang;
+    selectTag.append(opt);
+	});
+selectTag.selectedIndex = 1;
+
+// populate Fan Speed
+var speedVal= ["1","2","3","4","Auto","Quiet"];
+selectTag = document.getElementById('setFanSpeed');
+speedVal.map( (lang, i) => {
+    let opt = document.createElement("option");
+    opt.value = i; // the index
+    opt.innerHTML = lang;
+    selectTag.append(opt);
+	});
+selectTag.selectedIndex = 1;
+
+// populate set Room Temperature
+var roomTempVal= ["16", "17","18", "19", "20","21", "22", "23", "24", "25", "26","27","28","29","30","31"];
+selectTag = document.getElementById('setRoomTemp');
+roomTempVal.map( (lang, i) => {
+    let opt = document.createElement("option");
+    opt.value = i; // the index
+    opt.innerHTML = lang;
+    selectTag.append(opt);
+	});
+selectTag.selectedIndex = 4;
+
+// populate set Vertical Vane
+var vVaneVal= ["1","2","3","4","Swing","Auto"];
+selectTag = document.getElementById('setVvane');
+vVaneVal.map( (lang, i) => {
+    let opt = document.createElement("option");
+    opt.value = i; // the index
+    opt.innerHTML = lang;
+    selectTag.append(opt);
+	});
+selectTag.selectedIndex = 5;
+
+// populate set Horizontal Vane
+var hVaneVal= ["<<","<","|",">",">>","<>","Swing"];
+selectTag = document.getElementById('setHvane');
+hVaneVal.map( (lang, i) => {
+    let opt = document.createElement("option");
+    opt.value = i; // the index
+    opt.innerHTML = lang;
+    selectTag.append(opt);
+	});
+selectTag.selectedIndex = 6;
+
+div1.addEventListener('click', function(event) { document.getElementById("roomTempChart").style.display="Block";})
+roomTempChart.addEventListener('click', function(event) { document.getElementById("roomTempChart").style.display="none";})
+
+div5.addEventListener('click', function(event) { document.getElementById("insideCoilTempChart").style.display="Block";})
+insideCoilTempChart.addEventListener('click', function(event) { document.getElementById("insideCoilTempChart").style.display="none";})
+
+div2.addEventListener('click', function(event) { document.getElementById("outsideTempChart").style.display="Block";})
+outsideTempChart.addEventListener('click', function(event) { document.getElementById("outsideTempChart").style.display="none";})
+
+div4.addEventListener('click', function(event) { document.getElementById("outsideCoil1TempChart").style.display="Block";})
+outsideCoil1TempChart.addEventListener('click', function(event) { document.getElementById("outsideCoil1TempChart").style.display="none";})
+
+
+div7.addEventListener('click', function(event) { document.getElementById("compressorRPMChart").style.display="Block";})
+compressorRPMChart.addEventListener('click', function(event) { document.getElementById("compressorRPMChart").style.display="none";})
+
+div6.addEventListener('click', function(event) { document.getElementById("outsideFanRPMChart").style.display="Block";})
+outsideFanRPMChart.addEventListener('click', function(event) { document.getElementById("outsideFanRPMChart").style.display="none";})
+
+div3.addEventListener('click', function(event) { document.getElementById("compressorOutTempChart").style.display="Block";})
+compressorOutTempChart.addEventListener('click', function(event) { document.getElementById("compressorOutTempChart").style.display="none";})
+
+
+
+
+simulateBtn.addEventListener('click', simulateSwitch)
+
+
+// Inside Ambient TEMPERATURE charting
+const rtCanvas = document.getElementById('roomTempChart');
+const rtChart = new Chart(rtCanvas, {
+    type: 'line',
+    data: {
+      labels: [],
+      datasets: [{
+        label: 'Inside Ambient Temperature',
+        data: [],
+        borderWidth: 2
+      }]
+    },
+    options: {
+		stepped:false,
+		tension:0.1,
+		scales: {	y: { beginAtZero: false, title: { display: true, text: 'Celcius'}} }
+    	}
+  });
+// Inside coil TEMPERATURE charting
+const inCoilTempCva = document.getElementById('insideCoilTempChart');
+const inCoilTempChart = new Chart(inCoilTempCva, {
+    type: 'line',
+    data: {
+      labels: [],
+      datasets: [{
+        label: 'Inside Coil Temperature',
+        data: [],
+        borderWidth: 2
+      }]
+    },
+    options: {
+		stepped:false,
+		tension:0.1,
+		scales: {	y: { beginAtZero: false, title: { display: true, text: 'Celcius'}} }
+    	}
+  });
+// Outside Ambient TEMPERATURE charting
+const outAmbienttempCva = document.getElementById('outsideTempChart');
+const outAmbienttempChart = new Chart(outAmbienttempCva, {
+    type: 'line',
+    data: {
+      labels: [],
+      datasets: [{
+        label: 'Outside Ambient Temperature',
+        data: [],
+        borderWidth: 2
+      }]
+    },
+    options: {
+		stepped:false,
+		tension:0.1,
+		scales: {	y: { beginAtZero: false, title: { display: true, text: 'Celcius'}} }
+    	}
+  });
+// Outside Coil In TEMPERATURE charting
+const outCoil1tempCva = document.getElementById('outsideCoil1TempChart');
+const outCoil1tempChart = new Chart(outCoil1tempCva, {
+    type: 'line',
+    data: {
+      labels: [],
+      datasets: [{
+        label: 'Outside Coil In Temperature',
+        data: [],
+        borderWidth: 2
+      }]
+    },
+    options: {
+		stepped:false,
+		tension:0.1,
+		scales: {	y: { beginAtZero: false, title: { display: true, text: 'Celcius'}} }
+    	}
+  });
+
+// Outside FAN RPM charting
+const outFanRPMCva = document.getElementById('outsideFanRPMChart');
+const outFanRPMChart = new Chart(outFanRPMCva, {
+    type: 'line',
+    data: {
+      labels: [],
+      datasets: [{
+        label: 'Outside Fan RPM',
+        data: [],
+        borderWidth: 2
+      }]
+    },
+    options: {
+		borderColor: "#dd6688",
+		stepped:false,
+		tension:0.1,
+		scales: {	y: { beginAtZero: false, title: { display: true, text: 'RPM'}} }
+    	}
+  });
+// Outside Compressor RPM charting
+const cRPMCanvas = document.getElementById('compressorRPMChart');
+const cRPMChart = new Chart(cRPMCanvas, {
+    type: 'line',
+    data: {
+      labels: [],
+      datasets: [{
+        label: 'Compressor RPM',
+        data: [],
+        borderWidth: 2
+      }]
+    },
+    options: {
+		borderColor: "#dd6688",
+		stepped:false,
+		tension:0.1,
+		scales: {	y: { beginAtZero: false, title: { display: true, text: 'RPM'}} }
+    	}
+  });
+
+// Outside Compressor Output TEMPERATURE charting
+const outCoil2tempCva = document.getElementById('compressorOutTempChart');
+const outCoil2tempChart = new Chart(outCoil2tempCva, {
+    type: 'line',
+    data: {
+      labels: [],
+      datasets: [{
+        label: 'Compressor Out Temperature',
+        data: [],
+        borderWidth: 2
+      }]
+    },
+    options: {
+		stepped:false,
+		tension:0.1,
+		scales: {	y: { beginAtZero: false, title: { display: true, text: 'Celcius'}} }
+    	}
+  });
+
+// add data to chart 
+function addData(chart, label, data) {
+	chart.data.labels.push(label);
+	chart.data.datasets.forEach((dataset) => { dataset.data.push(data); });
+	chart.update();
+}
+
+
+// simulate all chart data
+setInterval(simulate, 1000);
+var t = 0;
+function simulate(){
+		let x = document.getElementById("simulateBtn");
+		if (x.style.borderStyle==="solid"){
+
+		var newData = Math.floor(Math.random() * (28 - 20 + 1) + 20);
+		addData(rtChart, t+"s", newData);
+		document.getElementById('insideTemp').value = newData;
+
+		newData = Math.floor(Math.random() * (40 - 10 + 1) + 10);
+		addData(inCoilTempChart, t+"s", newData);
+		document.getElementById('insideCoilTemp').value = newData;
+
+		newData = Math.floor(Math.random() * (30 - 18 + 1) + 18);
+		addData(outAmbienttempChart, t+"s", newData);
+		document.getElementById('outsideTemp').value = newData;
+
+		newData = Math.floor(Math.random() * (140 - 80 + 1) + 80);
+		addData(outCoil1tempChart, t+"s", newData);
+		document.getElementById('outsideCoil1Temp').value = newData;
+		
+		newData = Math.floor(Math.random() * (220 - 120 + 1) + 120);
+		addData(outFanRPMChart, t+"s", newData);
+		document.getElementById('outsideFanRPM').value = newData;
+
+		newData = Math.floor(Math.random() * (300 - 150 + 1) + 150);
+		addData(cRPMChart, t+"s", newData);
+		document.getElementById('outsideCompressorRPM').value = newData;
+
+		newData = Math.floor(Math.random() * (140 - 100 + 1) + 100);
+		addData(outCoil2tempChart, t+"s", newData);
+		document.getElementById('compressorOutTemp').value = newData;		
+		}
+
+	t++;
+}
+
+function simulateSwitch(){
+	
+	let x = document.getElementById("simulateBtn");
+	console.log("Simulate setting");
+	if (x.style.borderStyle==="none"){ 	console.log("Turning simulate ON");
+													x.style.borderStyle="solid";
+													x.innerHTML= "Simulate ON";
+													}
+	else {	console.log("Turning Simulate OFF");
+			x.style.borderStyle="none";
+			x.innerHTML= "Simulate OFF";
+			}
+}
+
+function populateAllCamIP(){
+	console.log("Populating All cam IP");
+
+	if (localStorage.getItem("arri_IPmem") == null){
+		localStorage.setItem("arri_IPmem", document.getElementById("arri_IP").value);
+		};
+	var x = localStorage.getItem("arri_IPmem");
+  	document.getElementById("arri_IP").value = x;
+}
+
+function toggleConBtn(num, show){
+	//document.getElementById("P_logo").style.display = "none";
+	var x = document.getElementById("cam" + num + "_connectDiv");
+	curState = window.getComputedStyle(x, null).getPropertyValue('display');
+	if (show==true) {x.style.display = "block"; return;}
+	if (show==false) {x.style.display = "none"; return;}
+	if (curState == "block") { x.style.display = "none";}
+	else  x.style.display = "block";
+}
+
+function changeIP(num){
+	var x = document.getElementById("cam" + num + "_Connect_Button");
+	x.value= "Connect.";
+	connectStat[num]="idle";
+}
+
+</script>
+
+</body>
+</html>
